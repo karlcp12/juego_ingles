@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colombia Quiz Game 🇨🇴</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Bangers&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="stily.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1 class="game-title">Colombia Quiz Game 🏆</h1>
+
+        <div id="level-select">
+            <p>Choose your level and show your knowledge about Colombia!</p>
+            <div class="level-buttons">
+                <button onclick="startGame('beginner')" class="btn-level btn-beginner">
+                    <i class="fas fa-leaf"></i> Easy Level
+                </button>
+                <button onclick="startGame('intermediate')" class="btn-level btn-intermediate">
+                    <i class="fas fa-brain"></i> Medium Level
+                </button>
+                <button onclick="startGame('advanced')" class="btn-level btn-advanced">
+                    <i class="fas fa-mountain"></i> Hard Level
+                </button>
+            </div>
+        </div>
+
+        <div id="loading-screen" class="hidden">
+            <div class="spinner"></div>
+            <h2>Loading next level...</h2>
+            <p>Get ready for more challenges!</p>
+        </div>
+
+        <div id="quiz" class="hidden">
+            <div class="quiz-header">
+                <span class="score-display">Score: <span id="current-score">0</span> <i class="fas fa-star"></i></span>
+                <span class="timer-display">Time: <span id="game-timer">00:00</span> <i class="fas fa-clock"></i></span>
+            </div>
+            <div class="question-card">
+                <img id="question-image" class="question-image" src="" alt="Question image">
+                <p class="question-text" id="question"></p>
+            </div>
+            <div class="options" id="options"></div>
+            <div class="result-message" id="result"></div>
+        </div>
+
+        <div id="scoreboard" class="hidden">
+            <h2>🎉 Game Over!</h2>
+            <p class="final-score-text">Your final score is: <strong id="final-score-value"></strong> <i class="fas fa-trophy"></i></p>
+            <p class="final-time-text">Total time: <strong id="final-time-value"></strong> <i class="fas fa-hourglass-half"></i></p>
+            <div class="input-group">
+                <input type="text" id="player-name" placeholder="Your Name" class="game-input">
+                <input type="text" id="player-phone" placeholder="Your Phone" class="game-input">
+            </div>
+            <div class="action-buttons">
+                <button onclick="saveScore()" class="btn-save"><i class="fas fa-share-square"></i> Save Score</button>
+                <button onclick="goHome()" class="btn-home"><i class="fas fa-redo-alt"></i> Back to Start</button>
+            </div>
+
+            <h3 class="scoreboard-title">🏆 Scoreboard</h3>
+            <div class="scoreboard-table-container">
+                <table class="scoreboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Points</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scoreboard-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="funciones.js"></script>
+</body>
+</html>
